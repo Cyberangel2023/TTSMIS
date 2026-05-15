@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+    <!-- 加载外部 properties 文件 -->
+    <properties resource="jdbc.properties"/>
+
+    <!-- 开启驼峰命名自动映射 -->
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <setting name="logImpl" value="STDOUT_LOGGING"/>
+    </settings>
+
+    <!-- 别名配置 -->
+    <typeAliases>
+        <package name="main.ttsmis.entity"/>
+    </typeAliases>
+
+    <!-- 环境配置：使用 properties 里的值 -->
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${jdbc.driver}"/>
+                <property name="url" value="${jdbc.url}"/>
+                <property name="username" value="${jdbc.username}"/>
+                <property name="password" value="${jdbc.password}"/>
+            </dataSource>
+        </environment>
+    </environments>
+
+    <!-- Mapper 扫描 -->
+    <mappers>
+        <package name="main.ttsmis.mapper"/>
+    </mappers>
+</configuration>
